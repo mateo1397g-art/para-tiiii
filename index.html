@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Para Yanin, con todo mi amor</title>
+<meta name="description" content="Una página dedicada a Yanin, con todo el amor del mundo.">
+
+<!-- Tipografías: Cormorant Garamond (elegante, para títulos) + Poppins (moderna, para textos) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================= -->
+<!-- CANVAS DE FONDO: estrellas, partículas y brillos -->
+<!-- ============================================= -->
+<canvas id="star-canvas"></canvas>
+
+<!-- Contenedor de corazones flotantes generados por JS -->
+<div id="floating-hearts" aria-hidden="true"></div>
+
+<!-- Cursor romántico personalizado (desktop) -->
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<!-- ============================================= -->
+<!-- PANTALLA DE ENTRADA -->
+<!-- ============================================= -->
+<section id="intro-screen">
+  <div class="intro-content">
+    <p class="intro-eyebrow">Una carta digital para</p>
+    <h1 class="intro-name">Yanin</h1>
+    <p class="intro-sub">tócala para abrir mi corazón</p>
+    <button id="enter-btn" class="enter-btn" aria-label="Entrar a la página">
+      <span class="enter-heart">❤</span>
+      <span>Abrir</span>
+    </button>
+  </div>
+  <div class="intro-petals" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================= -->
+<!-- CONTENIDO PRINCIPAL -->
+<!-- ============================================= -->
+<div id="main-content">
+
+  <!-- Barra de progreso de lectura -->
+  <div id="progress-bar"></div>
+
+  <!-- ======================= HERO ======================= -->
+  <header id="hero" class="section">
+    <div class="hero-frame reveal">
+      <!--
+        =========================================================
+        IMAGEN PRINCIPAL DE NOSOTROS (pareja)
+        Reemplaza el src="" por la ruta de tu imagen, por ejemplo:
+        <img src="imagenes/nosotros.jpg" alt="Yanin y yo">
+        Tamaño recomendado: 800x1000px o similar (vertical)
+        =========================================================
+      -->
+      <div class="hero-photo-frame">
+        <img src="imagenes/nosotros.jpeg" alt="Yanin y yo" class="hero-photo" id="hero-photo">
+        <div class="hero-photo-placeholder">
+          <span>📷</span>
+          <p>Coloca aquí<br>nuestra foto</p>
+        </div>
+        <div class="frame-corner tl"></div>
+        <div class="frame-corner tr"></div>
+        <div class="frame-corner bl"></div>
+        <div class="frame-corner br"></div>
+      </div>
+    </div>
+
+    <div class="hero-text reveal">
+      <p class="eyebrow">Para la persona que más amo</p>
+      <h1 class="hero-title">
+        <span class="line">Todo lo que</span>
+        <span class="line">siento por</span>
+        <span class="line hero-highlight">Yanin<span class="hero-dot">.</span></span>
+      </h1>
+      <p class="hero-sub">
+        Esta página nació de todas las palabras que a veces se me quedan cortas
+        cuando intento decirte cuánto te amo. Baja despacio, léela con calma;
+        cada rincón tiene un pedacito de mí para ti.
+      </p>
+      <a href="#musica" class="scroll-cta">
+        <span>Descubre lo que preparé</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="mouse"><div class="wheel"></div></div>
+    </div>
+  </header>
+
+  <!-- ======================= SECCIÓN MÚSICA ======================= -->
+  <section id="musica" class="section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Nuestra melodía</p>
+      <h2 class="section-title reveal">Esta canción te la dedico <span class="heart-inline">❤️</span></h2>
+      <p class="section-desc reveal">
+        Hay una canción que, cada vez que la escucho, pienso en ti.
+        Quiero que la escuches sabiendo que fue elegida con todo el cariño del mundo.
+      </p>
+
+      <div class="music-card reveal">
+        <div class="music-art">
+          <!--
+            =========================================================
+            IMAGEN PARA LA SECCIÓN DE MÚSICA (portada / foto especial)
+            Reemplaza el src="" por tu imagen, ejemplo:
+            <img src="imagenes/cancion.jpg" alt="Nuestra canción">
+            =========================================================
+          -->
+          <img src="imagenes/cancion.jpg" alt="Portada de nuestra canción" class="music-cover" id="music-cover">
+          
+          <div class="vinyl-ring"></div>
+        </div>
+
+        <div class="music-info">
+          <p class="music-label">reproduciendo para ti</p>
+          <h3 class="music-song-title" id="song-title">Nuestra canción</h3>
+          <p class="music-artist" id="song-artist">— dedicada con todo mi amor —</p>
+
+          <!--
+            =========================================================
+            AUDIO: coloca aquí el archivo de la canción.
+            1) Sube tu archivo de audio (ej: cancion.mp3) a la misma
+               carpeta del proyecto (o dentro de una carpeta "audio/").
+            2) Reemplaza el "src" de abajo con la ruta correcta, ej:
+               <source src="audio/cancion.mp3" type="audio/mpeg">
+            =========================================================
+          -->
+          <audio id="song-audio" preload="none">
+            <source src="audio/Lo Arriesgo Todo (1).mp3" type="audio/mpeg">
+            Tu navegador no soporta audio HTML5.
+          </audio>
+
+          <div class="player">
+            <button id="play-btn" class="play-btn" aria-label="Reproducir canción">
+              <svg id="play-icon" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg id="pause-icon" viewBox="0 0 24 24" width="22" height="22" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <div class="player-track">
+              <div class="progress-track" id="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+                <div class="progress-thumb" id="progress-thumb"></div>
+              </div>
+              <div class="player-time">
+                <span id="current-time">0:00</span>
+                <span id="duration-time">0:00</span>
+              </div>
+            </div>
+          </div>
+          <div class="equalizer" id="equalizer">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MONTAÑAS / ARAÑITA ======================= -->
+  <section id="montanas" class="section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Mi promesa</p>
+      <h2 class="section-title reveal">Te quiero de aquí a las montañas,<br>a pasito de araña</h2>
+      <p class="section-desc reveal">
+        Puede que a veces avance despacio, con pasitos pequeños,
+        pero jamás me voy a detener. Como la arañita de esta historia,
+        no importa cuánto tarde: siempre, siempre llegaré hasta ti.
+      </p>
+
+      <div class="mountain-scene reveal" id="mountain-scene">
+        <svg id="mountain-svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <!-- Cielo con estrellitas -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2c1338"/>
+              <stop offset="55%" stop-color="#4a2148"/>
+              <stop offset="100%" stop-color="#7c3c5c"/>
+            </linearGradient>
+            <linearGradient id="mtnBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5b3160"/>
+              <stop offset="100%" stop-color="#3a1e42"/>
+            </linearGradient>
+            <linearGradient id="mtnFront" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a3a58"/>
+              <stop offset="100%" stop-color="#2a1530"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="1000" height="420" fill="url(#skyGrad)"/>
+          <g id="star-sparkles"></g>
+
+          <!-- Montaña trasera -->
+          <path d="M0,420 L120,180 L260,320 L360,150 L480,420 Z" fill="url(#mtnBack)" opacity="0.7"/>
+          <path d="M480,420 L620,120 L760,300 L880,200 L1000,420 Z" fill="url(#mtnBack)" opacity="0.6"/>
+
+          <!-- Montaña principal (meta de la araña) -->
+          <path d="M150,420 L430,60 L560,220 L680,110 L980,420 Z" fill="url(#mtnFront)"/>
+          <path d="M430,60 L470,130 L390,140 Z" fill="#f4e9f7" opacity="0.85"/>
+          <path d="M680,110 L710,160 L650,165 Z" fill="#f4e9f7" opacity="0.7"/>
+
+          <!-- Bandera de meta -->
+          <g id="flag-goal" transform="translate(430,60)">
+            <line x1="0" y1="0" x2="0" y2="-40" stroke="#ffe3ef" stroke-width="2"/>
+            <path d="M0,-40 L26,-32 L0,-24 Z" fill="#ff5f8f"/>
+          </g>
+
+          <!-- Camino punteado de la araña -->
+          <path id="spider-path" d="M40,400 C 150,360 200,300 260,320 C 330,345 340,260 400,230 C 430,215 420,150 430,90"
+                fill="none" stroke="#ffd7ea" stroke-width="2.5" stroke-dasharray="6 10" opacity="0.55"/>
+        </svg>
+
+        <!-- La arañita (se mueve a lo largo del path con JS) -->
+        <div id="spider" class="spider" aria-hidden="true">
+          <svg viewBox="0 0 60 60" width="46" height="46">
+            <g id="spider-legs" stroke="#2a1a1f" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M22,30 C10,24 4,18 2,10"/>
+              <path d="M22,32 C8,32 2,30 -2,26"/>
+              <path d="M22,36 C8,42 4,48 0,54"/>
+              <path d="M38,30 C50,24 56,18 58,10"/>
+              <path d="M38,32 C52,32 58,30 62,26"/>
+              <path d="M38,36 C52,42 56,48 60,54"/>
+            </g>
+            <ellipse cx="30" cy="34" rx="12" ry="10" fill="#3a2228"/>
+            <circle cx="30" cy="20" r="8" fill="#3a2228"/>
+            <circle cx="27" cy="18" r="1.6" fill="#ffd7ea"/>
+            <circle cx="33" cy="18" r="1.6" fill="#ffd7ea"/>
+          </svg>
+        </div>
+
+        <p class="mountain-caption" id="mountain-caption">Sigue avanzando, pasito a pasito...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CARTA DE AMOR ======================= -->
+  <section id="carta" class="section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Palabras desde adentro</p>
+      <h2 class="section-title reveal">Una carta para ti</h2>
+      <p class="section-desc reveal">Ábrela cuando estés lista para leer lo que realmente siento.</p>
+
+      <div class="letter-wrapper reveal">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter" id="envelope-letter">
+            <div class="letter-paper">
+              <p class="letter-heading">Mi querida Yanin,</p>
+              <p>
+                No sé bien por dónde empezar, porque siento que ninguna palabra
+                alcanza para explicar todo lo que provocas en mí. Desde que llegaste,
+                todo se siente distinto: más tranquilo, más bonito, más mío.
+              </p>
+              <p>
+                Amo tu forma de reír, tu manera de cuidar a quienes quieres,
+                y esa forma tan tuya de hacer que hasta los días grises se sientan
+                cálidos. Amo construir contigo, soñar contigo, y pensar en un
+                futuro donde sigas estando tú.
+              </p>
+              <p>
+                Quiero que sepas que, pase lo que pase, aquí vas a tener a alguien
+                que te elige, que te cuida y que te ama de una forma que ni yo
+                mismo termino de entender del todo. Gracias por existir, por
+                quedarte y por dejarme amarte así de fuerte.
+              </p>
+              <p class="letter-signature">Con todo mi amor,<br><span>tu persona favorita</span></p>
+            </div>
+            <div class="wax-seal" id="wax-seal">
+              <span>Y</span>
+            </div>
+          </div>
+          <div class="envelope-front">
+            <div class="envelope-flap"></div>
+            <p class="envelope-label">Para ti, Yanin</p>
+          </div>
+        </div>
+        <p class="letter-hint" id="letter-hint">toca el sobre para abrirlo</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= K-DRAMA ======================= -->
+  <section id="kdrama" class="section">
+    <div class="section-inner two-col">
+      <div class="kdrama-text reveal">
+        <p class="eyebrow">Nuestra historia favorita</p>
+        <h2 class="section-title">Nuestro K-Drama</h2>
+        <p class="section-desc">
+          Tú misma me dijiste que había un k-drama que nos representaba, y tenías
+          toda la razón: <strong>"Si la vida te da mandarinas"</strong> se siente
+          como si alguien hubiera escrito nuestra historia sin conocernos.
+        </p>
+        <p class="section-desc">
+          Si esa historia fuera la nuestra, yo sería ese chico dispuesto a dejarlo
+          todo con tal de estar a tu lado. Así como él, yo también elegiría
+          quedarme, elegiría luchar, y elegiría amarte sin condiciones,
+          en las buenas y en las malas.
+        </p>
+        <div class="kdrama-quote">
+          <span class="quote-mark">“</span>
+          Si la vida nos da mandarinas amargas, prefiero endulzarlas contigo
+          que comer algo dulce sin ti.
+        </div>
+      </div>
+
+      <div class="kdrama-visual reveal">
+        <!--
+          =========================================================
+          IMAGEN DEL K-DRAMA
+          Coloca aquí una imagen relacionada al dorama o una foto de
+          ambos con estética de "Si la vida te da mandarinas", ej:
+          <img src="imagenes/kdrama.jpg" alt="Nuestro K-Drama">
+          =========================================================
+        -->
+        <div class="kdrama-frame">
+          <img src="imagenes/fruta.jpg" alt="Nuestro K-Drama: Si la vida te da mandarinas" class="kdrama-img" id="kdrama-img">
+          <div class="kdrama-placeholder">
+            <span>🍊</span>
+            <p>Imagen del<br>K-Drama</p>
+          </div>
+        </div>
+        <div class="mandarin-float">🍊</div>
+        <div class="mandarin-float m2">🍊</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LO QUE HARÍA POR ELLA ======================= -->
+  <section id="promesas" class="section">
+    <div class="section-inner">
+      <p class="eyebrow reveal">Mi compromiso contigo</p>
+      <h2 class="section-title reveal">Todo lo que estoy dispuesto a dar por ti</h2>
+      <p class="section-desc reveal">
+        No son solo palabras bonitas, son promesas que pienso cumplir cada día.
+      </p>
+
+      <div class="promises-grid">
+        <div class="promise-card reveal"><span class="promise-icon">💛</span><p>Voy a darlo todo por ti, sin reservas.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">👑</span><p>Siempre serás la persona más importante para mí.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">🛡️</span><p>Estoy dispuesto a luchar por ti, siempre.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">🌷</span><p>Vale completamente la pena luchar por nosotros.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">🌊</span><p>Sin importar cuántos problemas existan, aquí estaré.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">⛰️</span><p>Sin importar los obstáculos, los enfrentaremos juntos.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">🤝</span><p>Siempre voy a estar a tu lado.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">🌟</span><p>Siempre voy a ayudarte, en lo que sea.</p></div>
+        <div class="promise-card reveal"><span class="promise-icon">🏡</span><p>Siempre voy a cuidarte, como te mereces.</p></div>
+      </div>
+
+      <div class="final-promise reveal">
+        <p>Porque te amo demasiado,</p>
+        <p class="final-promise-big">y eso jamás va a cambiar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CIERRE ======================= -->
+  <footer id="cierre" class="section">
+    <div class="section-inner center">
+      <p class="closing-eyebrow reveal">Antes de irte...</p>
+      <h2 class="closing-title reveal">Te amo, Yanin</h2>
+      <p class="closing-text reveal">
+        Gracias por ser mi persona favorita, mi lugar seguro y mi razón
+        para querer ser mejor cada día. Esta página, como mi amor por ti,
+        nunca deja de crecer.
+      </p>
+
+      <!--
+        =========================================================
+        IMAGEN DECORATIVA FINAL (opcional)
+        Puedes colocar otra foto de ambos aquí, ejemplo:
+        <img src="imagenes/final.jpg" alt="Nosotros">
+        =========================================================
+      -->
+      <div class="closing-photo-frame reveal">
+        <img src="imagenes/photo2.jpeg" alt="Yanin y yo" class="closing-photo" id="closing-photo">
+ 
+      </div>
+
+      <button id="heart-button" class="heart-button reveal" aria-label="Enviar amor">
+        <span>Presiona aquí</span> ❤️
+      </button>
+      <p class="closing-date" id="closing-date"></p>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Overlay de corazones al hacer click en el botón final -->
+<div id="heart-burst" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
